@@ -17,7 +17,7 @@ We have to use web-tree-sitter
 
 To setup:
 
-1. Install wasm-pack https://rustwasm.github.io/wasm-pack/, pnpm, cargo
+1. Install wasm-pack https://drager.github.io/wasm-pack/, pnpm, cargo
 2. Clone the repo
 3. `wasm-pack build --target web`. This will build the wasm in `pkg` folder
 4. `pnpm install`
