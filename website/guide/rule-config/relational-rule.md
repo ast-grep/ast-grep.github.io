@@ -141,6 +141,9 @@ inside:
 Note the `stopBy` rule is inclusive. So when both `stopBy` rule and relational rule hit a node, the node is considered as a match.
 
 ### `field`
+
+The `field` option is supported only with `stopBy: neighbor`, which is the default. It constrains the direct parent-child relation; do not combine it with `stopBy: end` or a custom stop rule.
+
 Sometimes it is useful to specify the node by its field. Suppose we want to find a JavaScript object property with the key `prototype`, an outdated practice that we should avoid.
 
 ```yaml

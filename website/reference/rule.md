@@ -174,7 +174,7 @@ Example:
 ```yaml
 inside:
   pattern: class $TEST { $$$ } # a sub rule object
-  stopBy: end                  # stopBy accepts 'end', 'neighbor' or another rule object.
+  stopBy: neighbor             # default; required when field is set
   field: body                  # specify the sub-node in the target
 ```
 
@@ -191,7 +191,7 @@ Example:
 ```yaml
 has:
   kind: property_identifier    # a sub rule object
-  stopBy: end                  # stopBy accepts 'end', 'neighbor' or another rule object.
+  stopBy: neighbor             # default; required when field is set
   field: name                  # specify the sub-node in the target
 ```
 
@@ -249,6 +249,7 @@ It can have three types of value:
 * type: `String`
 * required: No
 * Only available in `inside` and `has` relational rules
+* Only supported with `stopBy: neighbor` (the default)
 
 `field` is an option to specify the sub-node in the target node to match the relational rule.
 
