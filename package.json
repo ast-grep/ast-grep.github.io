@@ -27,7 +27,7 @@
     "ast-grep-wasm": "file:./pkg/"
   },
   "devDependencies": {
-    "@algolia/client-search": "5.64.0",
+    "@algolia/client-search": "5.67.0",
     "dprint": "0.64.3",
     "markdown-it": "15.0.3",
     "oxlint": "1.95.0",
