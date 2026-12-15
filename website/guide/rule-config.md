@@ -76,6 +76,27 @@ rule:
 ```
 :::
 
+### Pass a generated rule with Bash
+
+If a shell command generates your rule YAML, Bash process substitution lets `--rule` read it without saving a separate generated file. For example, put this template in `console-rule.yml`:
+
+```yaml
+id: find-console-call
+language: TypeScript
+message: Found console call
+severity: info
+rule:
+  pattern: console.__METHOD__($$$ARGS)
+```
+
+Then substitute `warn` at scan time:
+
+```bash
+ast-grep scan --rule <(sed 's/__METHOD__/warn/g' console-rule.yml) test.ts
+```
+
+This finds calls like `console.warn('ready')`, but not `console.log('ready')`. The shell supplies the generated YAML to `--rule`; `test.ts` is still the source file being scanned. If your shell does not support `<(…)`, save the generated YAML to a file and pass that file to `--rule`.
+
 ### Online Playground
 
 ast-grep provides an online [playground](/playground#eyJtb2RlIjoiQ29uZmlnIiwibGFuZyI6ImphdmFzY3JpcHQiLCJxdWVyeSI6IlByb21pc2UuYWxsKCRBKSIsInJld3JpdGUiOiIiLCJjb25maWciOiJpZDogbm8tYXdhaXQtaW4tcHJvbWlzZS1hbGxcbmxhbmd1YWdlOiBUeXBlU2NyaXB0XG5ydWxlOlxuICBwYXR0ZXJuOiBQcm9taXNlLmFsbCgkQSlcbiAgaGFzOlxuICAgIHBhdHRlcm46IGF3YWl0ICRfXG4gICAgc3RvcEJ5OiBlbmQiLCJzb3VyY2UiOiJQcm9taXNlLmFsbChbXG4gIGF3YWl0IFByb21pc2UucmVzb2x2ZSgxMjMpXG5dKSJ9) to test your rule.
